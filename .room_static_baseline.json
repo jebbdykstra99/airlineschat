@@ -1,0 +1,95 @@
+{
+  "sourceCommit": "460fee16872b43f2b0cc09047afaf781205951fd",
+  "note": "Pre-existing findings. CI warns on these and fails on any new finding. noindex, pii, path, lock, budget, minAge, legal and stale cannot be listed here.",
+  "counts": {
+    "site.json": 4,
+    "sitemap": 16,
+    "stylesheet": 1
+  },
+  "findings": [
+    {
+      "code": "site.json",
+      "msg": "$: missing required property accountsOpen"
+    },
+    {
+      "code": "site.json",
+      "msg": "$: missing required property features"
+    },
+    {
+      "code": "site.json",
+      "msg": "$: missing required property pixel"
+    },
+    {
+      "code": "site.json",
+      "msg": "$: missing required property redditCrosspost"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: air-france.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: alaska.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: allegiant.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: american.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: ana.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: british-airways.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: delta.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: explore.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: frontier.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: hawaiian.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: jetblue.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: lufthansa.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: singapore.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: southwest.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: spirit.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: united.html"
+    },
+    {
+      "code": "stylesheet",
+      "msg": "index.html: external stylesheet https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    }
+  ]
+}
