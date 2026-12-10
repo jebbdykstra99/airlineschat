@@ -8,6 +8,11 @@ index.html, so they cannot drift from the shell. Re-run after editing site.json 
 User-created nests (Firestore users.userNests) are not in site.json and stay on the
 404.html bounce. This script only stubs the catalog.
 
+Share preview: each stub also carries og:image (+ width/height/alt) and twitter:card/image/alt,
+copied from the room's index.html so a shared nest link shows the room's photo card instead of
+a grey box. If index.html has no og:image:alt the stub gets TODO-ALT until a human writes one.
+A stub that already points at its own custom image (not the room default) is left untouched.
+
 Usage: python3 nest_stubs.py <repo_dir> [domain]
 """
 import json, os, re, sys, html
@@ -17,12 +22,45 @@ RESERVED = {'index','404','home','explore','following','notifications','chat','p
             'gate','site','taxonomy','styles','favicon','robots','og','cname'}
 SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 
+def share_image(idx):
+    """Return (image_url, width, height, alt) copied from index.html, or None if it has no og:image."""
+    def meta(attr, key):
+        m = re.search(r'<meta\s+' + attr + r'="' + re.escape(key) + r'"\s+content="([^"]*)"', idx, re.I)
+        return m.group(1) if m else None
+    img = meta('property', 'og:image')
+    if not img:
+        return None
+    return (img, meta('property', 'og:image:width') or '1200',
+            meta('property', 'og:image:height') or '630',
+            meta('property', 'og:image:alt') or 'TODO-ALT')
+
+def share_block(share):
+    """Meta lines for the share preview, in index.html order. Values are already HTML-escaped."""
+    if not share:
+        return ''
+    img, w, h, alt = share
+    return (f'  <meta property="og:image" content="{img}">\n'
+            f'  <meta property="og:image:width" content="{w}">\n'
+            f'  <meta property="og:image:height" content="{h}">\n'
+            f'  <meta property="og:image:alt" content="{alt}">\n'
+            f'  <meta name="twitter:image" content="{img}">\n'
+            f'  <meta name="twitter:image:alt" content="{alt}">\n'
+            f'  <meta name="twitter:card" content="summary_large_image">\n')
+
+def has_custom_image(path, share):
+    """True if an existing stub carries an og:image that is not the room default (hand-tuned card)."""
+    try: old = open(path).read()
+    except Exception: return False
+    m = re.search(r'<meta\s+property="og:image"\s+content="([^"]*)"', old, re.I)
+    return bool(m and share and m.group(1) != share[0])
+
 def main(repo, domain=None):
     site = json.load(open(os.path.join(repo, 'site.json')))
     if not domain:
         try: domain = open(os.path.join(repo, 'CNAME')).read().strip()
         except Exception: domain = ''
     idx = open(os.path.join(repo, 'index.html')).read() if os.path.exists(os.path.join(repo,'index.html')) else ''
+    share = share_image(idx)
     m = re.search(r'<meta\s+name="robots"\s+content="([^"]+)"', idx, re.I)
     robots = m.group(1) if m else 'index, follow'
     name = site.get('name') or site.get('siteId') or domain
@@ -36,6 +74,8 @@ def main(repo, domain=None):
         if os.path.exists(path) and MARK not in open(path).read():
             skipped.append((slug, 'file exists (not a stub)')); continue
         want.add(slug + '.html')
+        if has_custom_image(path, share):
+            skipped.append((slug, 'custom share image kept')); continue
         label = n.get('label') or slug
         blurb = n.get('blurb') or ''
         canon = f'https://{domain}/{slug}' if domain else f'/{slug}'
@@ -53,7 +93,7 @@ def main(repo, domain=None):
   <meta property="og:title" content="{e(label)} · {e(name)}">
   <meta property="og:description" content="{e(blurb)}">
   <meta property="og:url" content="{e(canon)}">
-  <script>
+{share_block(share)}  <script>
     (function () {{
       var path = location.pathname || '/{slug}';
       if (path.charAt(0) !== '/') path = '/' + path;
