@@ -1,7 +1,6 @@
 {
   "siteId": "airlineschat",
   "roomNumber": 18,
-  "redditSr": "airlineschat",
   "name": "airlineschat",
   "tagline": "Airline issue resolution. Delays, bags, refunds. Not official support.",
   "composePlaceholder": "What went wrong: delay, bags, refund, rebook?",
@@ -23,7 +22,7 @@
     "regionOptional": true
   },
   "stories": {
-    "enabled": true,
+    "enabled": false,
     "maxSeconds": 15,
     "maxBytes": 8000000
   },
@@ -333,5 +332,74 @@
   "cacheBust": 2,
   "nestCount": 10,
   "leftNav": "US majors (10) nav:true; intl URL-only nav:false",
-  "lock": "2026-09-26 ASAP US majors"
+  "lock": "2026-09-26 ASAP US majors",
+  "redditCrosspost": false,
+  "accountsOpen": true,
+  "heroImages": {
+    "interval": 7000,
+    "backsplash": "#0a1f3d",
+    "scrim": "linear-gradient(180deg, rgba(10,31,61,.06) 0%, rgba(10,31,61,.04) 45%, rgba(10,31,61,.16) 75%, rgba(7,21,42,.34) 100%)",
+    "items": [
+      {
+        "id": "al01",
+        "src": "/assets/hero/al01-wing-sunrise-1200.webp",
+        "srcSm": "/assets/hero/al01-wing-sunrise-600.webp",
+        "fallback": "/assets/hero/al01-wing-sunrise-1200.jpg",
+        "w": 1200,
+        "h": 800,
+        "focal": "50% 50%",
+        "alt": "The wing of a jet in the morning with a hint of sunrise, blue sky and scattered clouds.",
+        "credit": "Michael",
+        "license": "Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wing_with_morning_sunrise_sky.jpg",
+        "modified": "cropped"
+      },
+      {
+        "id": "al02",
+        "src": "/assets/hero/al02-wing-over-clouds-1200.webp",
+        "srcSm": "/assets/hero/al02-wing-over-clouds-600.webp",
+        "fallback": "/assets/hero/al02-wing-over-clouds-1200.jpg",
+        "w": 1200,
+        "h": 800,
+        "focal": "50% 45%",
+        "alt": "A jet wing over a bright blanket of white clouds seen from a cabin window.",
+        "credit": "Kgbo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cabin_window_view_of_clouds_%26_aircraft_wing_over_Queensland.jpg",
+        "modified": "cropped"
+      },
+      {
+        "id": "al03",
+        "src": "/assets/hero/al03-wing-south-pacific-1200.webp",
+        "srcSm": "/assets/hero/al03-wing-south-pacific-600.webp",
+        "fallback": "/assets/hero/al03-wing-south-pacific-1200.jpg",
+        "w": 1200,
+        "h": 800,
+        "focal": "50% 50%",
+        "alt": "An airliner wing above towering clouds over the South Pacific at golden hour.",
+        "credit": "Daniel Case",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Airliner_wing_and_clouds_over_South_Pacific.jpg",
+        "modified": "cropped"
+      },
+      {
+        "id": "al04",
+        "src": "/assets/hero/al04-departure-hall-1200.webp",
+        "srcSm": "/assets/hero/al04-departure-hall-600.webp",
+        "fallback": "/assets/hero/al04-departure-hall-1200.jpg",
+        "w": 1200,
+        "h": 800,
+        "focal": "50% 50%",
+        "alt": "A bright, airy airport departure hall with a wooden ceiling and a few travelers.",
+        "credit": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Helsinki_airport_departure_hall_1.jpg",
+        "modified": "cropped"
+      }
+    ]
+  }
 }
