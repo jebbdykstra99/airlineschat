@@ -566,6 +566,7 @@
       if (!email || pw.length < 6) { err.textContent = 'Email and a password of at least 6 characters.'; err.classList.add('show'); return; }
       err.textContent = '';
       host.markAuthLand();
+      if (typeof host.setPendingName === 'function') host.setPendingName(name);
       fbAuth.createUserWithEmailAndPassword(email, pw).then(function (cred) {
         cred.user.sendEmailVerification().catch(function () {});
         return host.ensurePublicProfile(cred.user, name, {
@@ -574,6 +575,7 @@
           host.composeErr('Account created. Verify your email before posting.');
         });
       }).catch(function (e) {
+        if (typeof host.setPendingName === 'function') host.setPendingName('');
         if (e && e.code === 'auth/email-already-in-use') {
           return handleEmailAlreadyInUse(email, pw, err);
         }
