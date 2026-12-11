@@ -4,7 +4,7 @@
 # guard (no typeof) is present, or if fewer than 2 strict typeof guards are present.
 set -euo pipefail
 
-PINNED_SHA256="3192dae5c6ee8bd96b70ff7969d52d4d35df93fee4a8555a7da7da826f09986e"
+PINNED_SHA256="73756b9bbc77373148e5a68757f60dd70aa77820fd2a727e0178965b70110a7b"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FILE="$ROOT/factory-signin.js"
 fail=0
@@ -38,19 +38,24 @@ else
   echo "OK: $strict strict typeof host.setPendingName guards"
 fi
 
-# Aegis K1: actions in .github/workflows/signin-check.yml must be pinned to a full commit SHA, not a @vN tag.
+# Juno K2: every `uses:` line in .github/workflows/signin-check.yml must end in @<40 lowercase hex>
+# (a full commit SHA); an optional trailing comment is allowed. @main, @v4, branches and short SHAs fail.
 WF="$ROOT/.github/workflows/signin-check.yml"
 if [ ! -f "$WF" ]; then
   echo "FAIL: $WF not found"
   fail=1
 else
-  tagpins="$(grep -nE 'uses: .+@v[0-9]' "$WF" || true)"
-  if [ -n "$tagpins" ]; then
-    echo "FAIL: tag-pinned action(s) in signin-check.yml:"
-    echo "$tagpins"
+  uses_total="$(grep -cE '^[[:space:]]*(-[[:space:]]+)?uses:' "$WF" || true)"
+  unpinned="$(grep -nE '^[[:space:]]*(-[[:space:]]+)?uses:' "$WF" | grep -vE '@[0-9a-f]{40}([[:space:]]+#.*)?[[:space:]]*$' || true)"
+  if [ "$uses_total" -eq 0 ]; then
+    echo "FAIL: no uses: lines found in signin-check.yml"
+    fail=1
+  elif [ -n "$unpinned" ]; then
+    echo "FAIL: uses: line(s) in signin-check.yml not pinned to a full 40-hex commit SHA:"
+    echo "$unpinned"
     fail=1
   else
-    echo "OK: no tag-pinned (@vN) actions in signin-check.yml"
+    echo "OK: all $uses_total uses: line(s) in signin-check.yml pinned to a full commit SHA"
   fi
 fi
 

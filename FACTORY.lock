@@ -6,7 +6,7 @@
   "files": {
     "factory.js": "517d56cd0fce2a8a2fbcaa61882a89e0988fe16d1360eab42a44fdb881d8dc54",
     "factory-more.js": "6c31fe7d9af0477b74a977a25e432fdd5ee5700de8cf15d5391045186a08980e",
-    "factory-signin.js": "3192dae5c6ee8bd96b70ff7969d52d4d35df93fee4a8555a7da7da826f09986e",
+    "factory-signin.js": "73756b9bbc77373148e5a68757f60dd70aa77820fd2a727e0178965b70110a7b",
     "styles.css": "a2e0b9455da66491305dd9421d187e9836cc984751fee62853622a3c417ff6a9"
   },
   "keepFiles": [
