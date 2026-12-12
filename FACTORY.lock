@@ -1,19 +1,23 @@
 {
   "factory": "jebbdykstra99/subx-factory",
-  "version": "v1.2.10",
+  "version": "v1.2.12",
   "room": "airlineschat",
   "siteId": "airlineschat",
   "files": {
-    "factory.js": "517d56cd0fce2a8a2fbcaa61882a89e0988fe16d1360eab42a44fdb881d8dc54",
-    "factory-more.js": "6c31fe7d9af0477b74a977a25e432fdd5ee5700de8cf15d5391045186a08980e",
+    "factory.js": "91d314493f632b9b1af6ddbd4d0a49ee49d85f60595ef6b25c2e66ff919f35f5",
+    "factory-hero.js": "7053fb269848461b800f09c41fd6d19c694606ea0e058a0d00c7d1b217b5e64c",
+    "factory-md.js": "a85d72411affc145cd3b3dc28831449bc053863eb3d6f8387cff6268cca5ab18",
+    "factory-more.js": "bd2523a786babb49b55a35c864285d8aa45b7f9e8bba9e199c0c1490905bd43f",
+    "factory-discover.js": "13f27ef9a785fa4c18a2e87478bcae698e479d7139282ab691362dd898918820",
+    "rooms-directory.json": "b9c0499d320d8e3798c6c01b4daef3655eddebdd313306d8b4f418fe0f04dd69",
     "factory-signin.js": "73756b9bbc77373148e5a68757f60dd70aa77820fd2a727e0178965b70110a7b",
-    "styles.css": "a2e0b9455da66491305dd9421d187e9836cc984751fee62853622a3c417ff6a9"
+    "styles.css": "a28fcd4cb3b2ac02c0726d776e7f0e4204edc61d2ef425ddfa9b86a6307a9e0f",
+    "factory-shell.css": "f4b3bfd367dd6944bd1838ecde7b391befe2788652548793e6c6ce8c7042038b"
   },
   "keepFiles": [
-    "gate.js"
+    "gate.js",
+    "takedown.js"
   ],
   "exceptions": "see subx-factory EXCEPTIONS.md",
-  "fork": "room factory.js is a fork of v1.2.10 shared-shell sign-in, with the blocked-popup preload and SubX cat home link ported in; room-specific code is kept; factory-signin.js is byte-exact from bc90c00d84c5bf20d3bfb17afb42ba809e565d9a",
-  "stampedAt": "2026-11-12T20:19:39Z",
-  "masterRef": "subx-factory cursor/signin-popup-redirect-2026-11-12 @ 0f98fa1f8dc1fb2b81db3bf7e8e407fb43537a2e (FACTORY_RELEASE.json v1.2.10, factory-signin.js sha256 51ce100803d5cc7270fbfa488841cb75594b8c0bf092ee41c28460c1d4105958, 24583 B; factory.js sha256 517d56cd0fce2a8a2fbcaa61882a89e0988fe16d1360eab42a44fdb881d8dc54 unchanged). A rejected redirect result replaces the normal button block and keeps its failure message."
+  "stampedAt": "2026-12-11T18:31:26Z"
 }
