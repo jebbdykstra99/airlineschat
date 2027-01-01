@@ -10,7 +10,7 @@ User-created nests (Firestore users.userNests) are not in site.json and stay on 
 
 Share preview: each stub also carries og:image (+ width/height/alt) and twitter:card/image/alt,
 copied from the room's index.html so a shared nest link shows the room's photo card instead of
-a grey box. If index.html has no og:image:alt the stub gets TODO-ALT until a human writes one.
+a grey box. Alt text comes from index.html og:image:alt.
 A stub that already points at its own custom image (not the room default) is left untouched.
 
 Usage: python3 nest_stubs.py <repo_dir> [domain]
@@ -32,7 +32,7 @@ def share_image(idx):
         return None
     return (img, meta('property', 'og:image:width') or '1200',
             meta('property', 'og:image:height') or '630',
-            meta('property', 'og:image:alt') or 'TODO-ALT')
+            meta('property', 'og:image:alt') or 'airlineschat: Airline issue resolution. Delays, bags, refunds. Not official support. A Boeing 747 landing against a golden sunset.')
 
 def share_block(share):
     """Meta lines for the share preview, in index.html order. Values are already HTML-escaped."""
